@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naagraj Gowda | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+:root {
+    --primary: #4CAF50;
+    --bg-light: #ffffff;
+    --bg-dark: #121212;
+    --text-light: #333;
+    --text-dark: #f0f0f0;
+}
+[data-theme="dark"] {
+    --bg-light: var(--bg-dark);
+    --text-light: var(--text-dark);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Roboto', sans-serif; line-height:1.6; background:var(--bg-light); color:var(--text-light); scroll-behavior:smooth; transition: background 0.3s, color 0.3s;}
+header { background:var(--primary); color:#fff; padding:20px 0; position:sticky; top:0; z-index:1000; display:flex; justify-content:center; align-items:center; gap:20px;}
+header nav { display:flex; gap:25px; }
+header nav a { color:#fff; text-decoration:none; font-weight:bold; transition:0.3s; }
+header nav a:hover { color:#000; }
+.theme-toggle { cursor:pointer; font-size:1.2rem; }
+section { padding:80px 20px; max-width:1000px; margin:auto; opacity:0; transform: translateY(50px); transition: 0.8s ease-out; }
+section.show { opacity:1; transform: translateY(0); }
+h2 { color:var(--primary); margin-bottom:20px; }
+p { margin-bottom:15px; }
+/* Typing effect */
+.typing { border-right: .15em solid var(--primary); white-space: nowrap; overflow: hidden; }
+/* Skills */
+.skills { display:flex; flex-direction:column; gap:15px; }
+.skill-bar { background:#f4f4f4; border-radius:5px; overflow:hidden; height:25px; position:relative; }
+[data-theme="dark"] .skill-bar { background:#1e1e1e; }
+.skill-fill { background:var(--primary); height:100%; width:0%; display:flex; align-items:center; justify-content:flex-end; color:#fff; font-weight:bold; padding-right:10px; transition: width 1.5s ease-in-out; }
+/* Projects */
+.projects { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; }
+.project-card { background:#f9f9f9; padding:20px; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s, background 0.3s; }
+.project-card:hover { transform:translateY(-5px); }
+[data-theme="dark"] .project-card { background:#1e1e1e; }
+.project-card h3 { margin-bottom:10px; }
+.project-card p { font-size:14px; color:#555; }
+[data-theme="dark"] .project-card p { color:#ccc; }
+/* Contact */
+.contact-info { display:flex; flex-direction:column; gap:10px; }
+.contact-info a { color:var(--primary); text-decoration:none; }
+footer { text-align:center; padding:20px; background:#333; color:#fff; }
+/* Responsive */
+@media(max-width:600px){ header nav { flex-direction:column; gap:15px; } }
+</style>
+</head>
+<body data-theme="light">
+
+<header>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <i class="fas fa-moon theme-toggle" id="themeToggle"></i>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p class="typing" id="typingText"></p>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+        <div>Java</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%">90%</div></div>
+        <div>Python</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%">85%</div></div>
+        <div>PHP</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%">80%</div></div>
+        <div>HTML & CSS</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%">95%</div></div>
+        <div>JDBC & MySQL</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%">85%</div></div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="project-card">
+            <h3>Project 1</h3>
+            <p>A web app built with HTML, CSS, and JavaScript to manage tasks efficiently.</p>
+        </div>
+        <div class="project-card">
+            <h3>Project 2</h3>
+            <p>A database-driven app using Java and MySQL to track inventory and sales.</p>
+        </div>
+        <div class="project-card">
+            <h3>Project 3</h3>
+            <p>A PHP-based website with dynamic content and responsive design for small businesses.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact-info">
+        <p><i class="fas fa-envelope"></i> Email: <a href="mailto:naagraj@example.com">naagraj@example.com</a></p>
+        <p><i class="fas fa-phone"></i> Phone: +91-XXXXXXXXXX</p>
+        <p><i class="fab fa-linkedin"></i> LinkedIn: <a href="https://www.linkedin.com/in/naagrajgowda" target="_blank">linkedin.com/in/naagrajgowda</a></p>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 Naagraj Gowda | All Rights Reserved
+</footer>
+
+<script>
+// Dark/Light mode toggle
+const themeToggle = document.getElementById('themeToggle');
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.body.getAttribute('data-theme');
+    if(currentTheme === 'light') {
+        document.body.setAttribute('data-theme','dark');
+        themeToggle.classList.replace('fa-moon','fa-sun');
+    } else {
+        document.body.setAttribute('data-theme','light');
+        themeToggle.classList.replace('fa-sun','fa-moon');
+    }
+});
+
+// Typing effect
+const text = "Hello! I am Naagraj Gowda, a passionate developer skilled in Java, Python, PHP, HTML5, CSS3, JDBC, and MySQL. I love building web applications and learning new technologies.";
+let index = 0;
+const typingText = document.getElementById('typingText');
+function type() {
+    if(index < text.length){
+        typingText.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(type,30);
+    }
+}
+type();
+
+// Scroll reveal
+const sections = document.querySelectorAll('section');
+function reveal() {
+    for(let section of sections){
+        const top = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        if(top < windowHeight - 100){
+            section.classList.add('show');
+        }
+    }
+}
+window.addEventListener('scroll', reveal);
+window.addEventListener('load', reveal);
+</script>
+
+</body>
+</html>
